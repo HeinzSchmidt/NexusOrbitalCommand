@@ -1,0 +1,76 @@
+:root {
+    --stark-blue: #00d4ff;
+    --stark-red: #ff4d4d;
+    --stark-bg: #0a0b10;
+    --stark-panel: rgba(0, 212, 255, 0.05);
+}
+
+body {
+    background-color: var(--stark-bg);
+    color: var(--stark-blue);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+/* Scanline Effect */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.hud-container {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    grid-template-rows: 80px 1fr 200px;
+    height: 100vh;
+    gap: 10px;
+    padding: 20px;
+}
+
+.panel {
+    border: 1px solid var(--stark-blue);
+    background: var(--stark-panel);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    padding: 15px;
+    position: relative;
+    overflow-y: auto;
+}
+
+.critical {
+    border-color: var(--stark-red) !important;
+    color: var(--stark-red) !important;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+.system-card {
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--stark-blue);
+    color: var(--stark-blue);
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+button:hover {
+    background: var(--stark-blue);
+    color: black;
+}
